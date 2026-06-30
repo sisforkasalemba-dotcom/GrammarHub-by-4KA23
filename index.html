@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EnglishLab by 4KA23 ❤</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo" id="logo-btn">Tense<span>Sense by 4KA23 💞</span></div>
+            <div class="nav-actions">
+                <span id="api-badge" class="badge neutral"><i class="fa-solid fa-wifi-slash" style="font-size:.65rem"></i> Offline</span>
+                <button class="btn-icon" id="theme-toggle" aria-label="Toggle theme"><i class="fa-solid fa-circle-half-stroke"></i></button>
+                <button class="btn-icon" id="settings-toggle" aria-label="Settings"><i class="fa-solid fa-gear"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ══════ View: Tense Selection ══════ -->
+        <section id="view-select" class="active">
+            <div class="hero-section">
+                <h1 class="hero-title">Master English Grammar.</h1>
+                <p class="hero-subtitle">Practice 12 tenses with real-time AI evaluation, intelligent corrections, and strict context checking.</p>
+            </div>
+            <div id="tense-grid" class="tense-grid"></div>
+        </section>
+
+        <!-- ══════ View: Workspace ══════ -->
+        <section id="view-workspace" class="workspace">
+            <div class="panel-left">
+                <button class="btn btn-outline" style="width:fit-content" id="btn-back">
+                    <i class="fa-solid fa-arrow-left" style="font-size:.75rem"></i> Back to Tenses
+                </button>
+                <div class="card prompt-box">
+                    <div class="prompt-label" id="active-tense">Simple Present</div>
+                    <div class="prompt-text" id="prompt-text">Loading prompt...</div>
+                    <div class="prompt-hint" id="prompt-hint"></div>
+                    <button class="btn btn-outline btn-sm" style="margin-top:1rem" id="btn-refresh-prompt">
+                        <i class="fa-solid fa-arrows-rotate" style="font-size:.7rem"></i> New Prompt
+                    </button>
+                </div>
+                <div class="card">
+                    <label style="font-weight:600;margin-bottom:.5rem;display:block">Your Sentence</label>
+                    <textarea id="user-input" placeholder="Write your sentence here... (Ctrl+Enter to submit)" rows="5"></textarea>
+                    <div class="meta-stats">
+                        <span id="draft-status">Saved</span>
+                        <span id="char-count">0 words &middot; 0 chars</span>
+                    </div>
+                    <div style="margin-top:1rem;display:flex;gap:.5rem;justify-content:flex-end">
+                        <button class="btn btn-outline" id="btn-clear">Clear</button>
+                        <button class="btn btn-primary" id="btn-submit">
+                            <i class="fa-solid fa-sparkles" style="font-size:.75rem"></i> Evaluate
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-right">
+                <div class="card">
+                    <div id="eval-empty" class="empty-state">
+                        <div class="empty-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <h3>Ready for Evaluation</h3>
+                        <p>Write your sentence and hit Evaluate to get started.</p>
+                    </div>
+
+                    <div id="eval-skeleton" class="skeleton">
+                        <div class="skel-line" style="width:40%;height:28px"></div>
+                        <div class="skel-line" style="width:100%"></div>
+                        <div class="skel-line" style="width:85%"></div>
+                        <div class="skel-line" style="width:70%"></div>
+                    </div>
+
+                    <div id="eval-result" class="eval-result">
+                        <div class="score-header">
+                            <div class="score-ring-wrap">
+                                <svg class="score-ring" viewBox="0 0 76 76">
+                                    <circle class="score-ring-bg" cx="38" cy="38" r="34"></circle>
+                                    <circle class="score-ring-fill" id="score-fill" cx="38" cy="38" r="34"></circle>
+                                </svg>
+                                <div class="score-val" id="score-val">0</div>
+                            </div>
+                            <div>
+                                <h3 class="score-title" id="score-title">Analyzing...</h3>
+                                <div style="display:flex;gap:.4rem;margin-top:.5rem;flex-wrap:wrap">
+                                    <span class="badge" id="badge-tense">Tense</span>
+                                    <span class="badge" id="badge-context">Context</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom:1.5rem">
+                            <h4>AI Analysis</h4>
+                            <p class="eval-explanation" id="eval-explanation"></p>
+                        </div>
+
+                        <div id="correction-box" class="correction-box" style="margin-bottom:1.5rem;display:none">
+                            <div style="color:var(--danger);text-decoration:line-through;margin-bottom:.3rem;font-size:.9rem" id="eval-original"></div>
+                            <div style="color:var(--success);font-weight:600;font-size:.95rem" id="eval-corrected"></div>
+                            <p style="font-size:.8rem;color:var(--text-muted);margin-top:.5rem" id="eval-highlight"></p>
+                        </div>
+
+                        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+                            <button class="btn btn-primary btn-sm" id="btn-copy-result">
+                                <i class="fa-regular fa-copy" style="font-size:.7rem"></i> Copy
+                            </button>
+                            <button class="btn btn-outline btn-sm" id="btn-download-result">
+                                <i class="fa-solid fa-download" style="font-size:.7rem"></i> Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ══════ Settings Modal ══════ -->
+    <div class="modal-backdrop" id="modal-settings">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-gear" style="font-size:.85rem;opacity:.5;margin-right:.4rem"></i> Settings</h3>
+                <button class="btn-icon" id="btn-close-settings" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label>AI Provider</label>
+                    <select id="provider-select" class="input">
+                        <option value="groq">Groq (Llama 3.3 70B)</option>
+                        <option value="gemini">Google Gemini (Flash)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>API Key</label>
+                    <div class="input-with-icon">
+                        <input type="password" id="api-key-input" placeholder="Leave blank to use offline mode">
+                        <div class="input-actions">
+                            <button id="btn-toggle-key" aria-label="Show key"><i class="fa-regular fa-eye"></i></button>
+                            <button id="btn-paste-key" aria-label="Paste key"><i class="fa-regular fa-clipboard"></i></button>
+                            <button id="btn-clear-key" aria-label="Clear key"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    </div>
+                    <small style="color:var(--text-muted);margin-top:.35rem;display:block">Stored locally in your browser. Never sent anywhere except your chosen provider.</small>
+                </div>
+                <div class="connection-status" id="conn-status">
+                    <span class="conn-dot"></span>
+                    <span id="conn-text">Not tested</span>
+                </div>
+                <div style="display:flex;justify-content:flex-end;gap:.5rem;margin-top:1.25rem">
+                    <button class="btn btn-outline btn-sm" id="btn-test-conn">
+                        <i class="fa-solid fa-plug" style="font-size:.7rem"></i> Test
+                    </button>
+                    <button class="btn btn-primary btn-sm" id="btn-save-settings">Save Settings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script>
+    /* ═══════════════════════════════════════════════════════
+       Tense Data — 12 tenses with prompts
+       ═══════════════════════════════════════════════════════ */
+    const TENSES = [
+        {
+            id: 'simple-present', name: 'Simple Present', category: 'present',
+            formula: 'S + V1 / V1+s/es',
+            example: 'She writes a letter every day.',
+            prompts: [
+                { context: 'Describe your morning routine — what do you do every day before leaving the house?', hint: 'Use base verb or verb+s/es for third person singular.' },
+                { context: 'State a general fact about the Earth or nature that everyone knows.', hint: 'Facts use the simple present form.' },
+                { context: 'Talk about a habit your best friend has that always happens.', hint: 'Focus on habitual actions with frequency adverbs.' },
+            ]
+        },
+        {
+            id: 'present-continuous', name: 'Present Continuous', category: 'present',
+            formula: 'S + am/is/are + V-ing',
+            example: 'They are playing football right now.',
+            prompts: [
+                { context: 'Describe what is happening in your classroom at this exact moment.', hint: 'Use am/is/are + verb-ing for actions happening now.' },
+                { context: 'Explain what your family is doing right now, even if you have to imagine it.', hint: 'Each person needs the correct form of "be" + V-ing.' },
+                { context: 'You are on the phone with a friend. Tell them what you are currently looking at outside your window.', hint: 'Present continuous is for temporary, ongoing actions.' },
+            ]
+        },
+        {
+            id: 'present-perfect', name: 'Present Perfect', category: 'present',
+            formula: 'S + have/has + V3 (past participle)',
+            example: 'I have finished my homework.',
+            prompts: [
+                { context: 'Talk about three things you have accomplished this year so far.', hint: 'Use have/has + past participle. No specific time needed.' },
+                { context: 'Describe experiences you have had in your life — places visited, foods tried, etc.', hint: 'Focus on life experiences without mentioning when exactly.' },
+                { context: 'Your friend asks "Have you ever...?" — answer about something surprising you have done.', hint: 'Present perfect connects past to present relevance.' },
+            ]
+        },
+        {
+            id: 'present-perfect-continuous', name: 'Present Perfect Continuous', category: 'present',
+            formula: 'S + have/has + been + V-ing',
+            example: 'She has been waiting for two hours.',
+            prompts: [
+                { context: 'Explain how long you have been studying English and why you started.', hint: 'Emphasize the duration and ongoing nature of the action.' },
+                { context: 'Describe something that has been bothering you recently and how long it has been going on.', hint: 'This tense highlights the duration of a continuing situation.' },
+                { context: 'Talk about a project or task you have been working on lately.', hint: 'Use "since" or "for" to show time duration.' },
+            ]
+        },
+        {
+            id: 'simple-past', name: 'Simple Past', category: 'past',
+            formula: 'S + V2 (past form)',
+            example: 'He visited Paris last summer.',
+            prompts: [
+                { context: 'Tell a short story about something memorable that happened to you last weekend.', hint: 'Use past form verbs. Include a specific past time reference.' },
+                { context: 'Describe what you did on your last birthday, from morning to night.', hint: 'Sequential past actions — use V2 for each verb.' },
+                { context: 'Write about a historical event or a famous person\'s achievement in the past.', hint: 'All verbs should be in simple past form.' },
+            ]
+        },
+        {
+            id: 'past-continuous', name: 'Past Continuous', category: 'past',
+            formula: 'S + was/were + V-ing',
+            example: 'We were watching TV when it rained.',
+            prompts: [
+                { context: 'Describe what you and your family were doing yesterday at exactly 8 PM.', hint: 'Use was/were + V-ing for each person\'s ongoing action.' },
+                { context: 'Tell a story where something interrupted an ongoing action in the past.', hint: 'Combine past continuous (ongoing) with simple past (interruption).' },
+                { context: 'Set the scene of a busy street or market — describe what people were doing.', hint: 'Paint a picture with multiple simultaneous past continuous actions.' },
+            ]
+        },
+        {
+            id: 'past-perfect', name: 'Past Perfect', category: 'past',
+            formula: 'S + had + V3 (past participle)',
+            example: 'They had left before I arrived.',
+            prompts: [
+                { context: 'Explain a situation where you arrived somewhere and found that something had already happened.', hint: 'Past perfect shows an action completed before another past action.' },
+                { context: 'Describe a misunderstanding that occurred because one person had done something the other didn\'t know about.', hint: 'Use "had + V3" for the earlier of two past events.' },
+                { context: 'Write about a time you realized you had forgotten something important after it was too late.', hint: 'The realization is simple past; the forgotten action is past perfect.' },
+            ]
+        },
+        {
+            id: 'past-perfect-continuous', name: 'Past Perfect Continuous', category: 'past',
+            formula: 'S + had + been + V-ing',
+            example: 'I had been working for 10 hours before I quit.',
+            prompts: [
+                { context: 'Describe an action that had been going on for a long time before something stopped it.', hint: 'Emphasize the duration leading up to a point in the past.' },
+                { context: 'Explain why someone was exhausted or frustrated — they had been doing something relentlessly.', hint: 'This tense explains the cause of a past state through duration.' },
+                { context: 'Talk about a skill you had been practicing for years before you finally succeeded.', hint: 'Use "had been + V-ing" to show the buildup to a past achievement.' },
+            ]
+        },
+        {
+            id: 'simple-future', name: 'Simple Future', category: 'future',
+            formula: 'S + will + V1',
+            example: 'I will call you tomorrow.',
+            prompts: [
+                { context: 'Make three predictions about what the world will be like in 2050.', hint: 'Use "will + base verb" for predictions about the future.' },
+                { context: 'Write about your plans and decisions for next year — what will you do?', hint: 'Simple future expresses intentions and spontaneous decisions.' },
+                { context: 'A friend is worried about an upcoming event. Promise what you will do to help.', hint: 'Use "will" for promises and offers of help.' },
+            ]
+        },
+        {
+            id: 'future-continuous', name: 'Future Continuous', category: 'future',
+            formula: 'S + will be + V-ing',
+            example: 'She will be studying at 8 PM tonight.',
+            prompts: [
+                { context: 'Describe what you will be doing at this exact time tomorrow.', hint: 'Use "will be + V-ing" for actions in progress at a specific future time.' },
+                { context: 'Imagine your life 5 years from now — what will you be doing on a typical morning?', hint: 'This tense paints a picture of ongoing future actions.' },
+                { context: 'Your friend wants to visit you next Saturday. Tell them what you will be doing so they know when to come.', hint: 'Future continuous helps set expectations about future availability.' },
+            ]
+        },
+        {
+            id: 'future-perfect', name: 'Future Perfect', category: 'future',
+            formula: 'S + will have + V3 (past participle)',
+            example: 'They will have graduated by next June.',
+            prompts: [
+                { context: 'Write about what you will have accomplished by the time you are 30 years old.', hint: 'Use "will have + V3" to describe completion before a future point.' },
+                { context: 'By the end of this year, what changes will have happened in your life?', hint: 'Focus on achievements that will be completed before a future deadline.' },
+                { context: 'Describe a project or course that will have finished by a specific future date.', hint: 'Future perfect emphasizes completion before a future reference point.' },
+            ]
+        },
+        {
+            id: 'future-perfect-continuous', name: 'Future Perfect Continuous', category: 'future',
+            formula: 'S + will have been + V-ing',
+            example: 'By December, I will have been working here for 5 years.',
+            prompts: [
+                { context: 'By next year, how long will you have been learning English? Describe your journey.', hint: 'Emphasize the total duration of an ongoing action up to a future point.' },
+                { context: 'Imagine your future career — by the time you retire, how long will you have been working?', hint: 'This rare tense highlights the duration leading to a future milestone.' },
+                { context: 'By the time this decade ends, what will society have been doing for 10 years that we take for granted?', hint: 'Think about long-term trends and their duration at a future point.' },
+            ]
+        },
+    ];
+
+    /* ═══════════════════════════════════════════════════════
+       Application State
+       ═══════════════════════════════════════════════════════ */
+    const state = {
+        view: 'select',
+        tense: null,
+        prompt: null,
+        theme: localStorage.getItem('ts-theme') || 'dark',
+        provider: localStorage.getItem('ts-provider') || 'groq',
+        apiKey: localStorage.getItem('ts-apikey') || '',
+        isOnline: false,
+        lastResult: null,
+    };
+
+    /* ═══════════════════════════════════════════════════════
+       DOM References
+       ═══════════════════════════════════════════════════════ */
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => document.querySelectorAll(s);
+
+    /* ═══════════════════════════════════════════════════════
+       Initialization
+       ═══════════════════════════════════════════════════════ */
+    function init() {
+        applyTheme(state.theme);
+        renderTenseGrid();
+        bindEvents();
+        updateApiBadge();
+        loadSettingsUI();
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       Theme
+       ═══════════════════════════════════════════════════════ */
+    function applyTheme(t) {
+        state.theme = t;
+        document.documentElement.setAttribute('data-theme', t);
+        localStorage.setItem('ts-theme', t);
+    }
+
+    function toggleTheme() {
+        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       Tense Grid
+       ═══════════════════════════════════════════════════════ */
+    function renderTenseGrid() {
+        const grid = $('#tense-grid');
+        grid.innerHTML = '';
+        TENSES.forEach((t, i) => {
+            const card = document.createElement('div');
+            card.className = 'tense-card';
+            card.dataset.category = t.category;
+            card.style.animationDelay = `${i * 0.05}s`;
+            card.innerHTML = `
+                <div class="tense-card-header">
+                    <div>
+                        <div class="tense-card-name">${t.name}</div>
+                        <div class="tense-card-formula">${t.formula}</div>
+                    </div>
+                    <span class="badge ${t.category}">${t.category}</span>
+                </div>
+                <div class="tense-card-example">"${t.example}"</div>
+            `;
+            card.addEventListener('click', () => selectTense(t.id));
+            grid.appendChild(card);
+        });
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       Navigation
+       ═══════════════════════════════════════════════════════ */
+    function showView(name) {
+        state.view = name;
+        $$('#view-select, #view-workspace').forEach(s => s.classList.remove('active'));
+        $(`#view-${name}`).classList.add('active');
+    }
+
+    function selectTense(id) {
+        const tense = TENSES.find(t => t.id === id);
+        if (!tense) return;
+        state.tense = tense;
+        state.prompt = randomPrompt(tense);
+        showView('workspace');
+        renderWorkspace();
+        // Restore draft
+        const draft = localStorage.getItem(`ts-draft-${id}`);
+        if (draft) {
+            $('#user-input').value = draft;
+        } else {
+            $('#user-input').value = '';
+        }
+        updateCharCount();
+        resetEval();
+        $('#user-input').focus();
+    }
+
+    function randomPrompt(tense) {
+        const prompts = tense.prompts;
+        return prompts[Math.floor(Math.random() * prompts.length)];
+    }
+
+    function renderWorkspace() {
+        $('#active-tense').textContent = state.tense.name;
+        $('#prompt-text').textContent = state.prompt.context;
+        $('#prompt-hint').textContent = state.prompt.hint;
+    }
+
+    function resetEval() {
+        $('#eval-empty').style.display = '';
+        $('#eval-skeleton').classList.remove('active');
+        $('#eval-result').classList.remove('active');
+        $('#correction-box').style.display = 'none';
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       Character / Word Count
+       ═══════════════════════════════════════════════════════ */
+    function updateCharCount() {
+        const v = $('#user-input').value.trim();
+        const words = v ? v.split(/\s+/).length : 0;
+        const chars = v.length;
+        $('#char-count').textContent = `${words} word${words !== 1 ? 's' : ''} · ${chars} char${chars !== 1 ? 's' : ''}`;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       Evaluation — Offline Rule-Based
+       ═══════════════════════════════════════════════════════ */
+    function getTensePatterns(id) {
+        const patterns = {
+            'simple-present': {
+                positive: [/^(?:he|she|it)\b.*\b\w+s(?:es)?\b/i, /\b(?:i|you|we|they)\b.*\b\w+(?<!ing)\b/i],
+                negative: [/\b(?:am|is|are)\s+\w+ing\b/i, /\bwill\b/i, /\bhad\b/i, /\bhave\b.*\b\w+ed\b/i],
+                keywords: ['every day', 'always', 'usually', 'often', 'sometimes', 'never', 'rarely', 'generally', 'normally', 'habitually'],
+            },
+            'present-continuous': {
+                positive: [/\b(?:am|is|are)\s+\w+ing\b/i],
+                negative: [/\bwill\b/i, /\bwas\b/i, /\bwere\b/i, /\bhad\b/i],
+                keywords: ['now', 'right now', 'at the moment', 'currently', 'at present', 'just', 'still'],
+            },
+            'present-perfect': {
+                positive: [/\b(?:have|has)\s+\w+(?:ed|en|t|ne|wn|ught|ade|oke|one|aken|ung)\b/i, /\b(?:have|has)\s+been\b/i],
+                negative: [/\byesterday\b/i, /\blast\s+(?:week|month|year|night|time)\b/i, /\b(?:ago)\b/i, /\bin\s+\d{4}\b/i],
+                keywords: ['already', 'yet', 'just', 'ever', 'never', 'recently', 'so far', 'up to now', 'lately'],
+            },
+            'present-perfect-continuous': {
+                positive: [/\b(?:have|has)\s+been\s+\w+ing\b/i],
+                negative: [/\bwill\b/i, /\bwas\b/i, /\bwere\b/i, /\bhad\b/i],
+                keywords: ['for', 'since', 'lately', 'recently', 'all day', 'all morning'],
+            },
+            'simple-past': {
+                positive: [/\b\w+(?:ed)\b/i, /\b(?:went|came|saw|did|had|was|were|took|gave|made|got|said|told|left|felt|thought|knew|became|found|wrote|ran|spoke|ate|drank|slept|met|bought|brought|caught|chose|drew|drove|fell|flew|forgot|grew|heard|held|kept|led|let|lost|meant|paid|put|read|rode|rang|rose|sent|sat|shut|sang|sat|spent|stood|swam|taught|tore|wore|won)\b/i],
+                negative: [/\bwill\b/i, /\b(?:have|has)\b/i, /\b(?:am|is|are)\b/i],
+                keywords: ['yesterday', 'last', 'ago', 'in 20', 'in 19', 'that day', 'that night', 'previously', 'before'],
+            },
+            'past-continuous': {
+                positive: [/\b(?:was|were)\s+\w+ing\b/i],
+                negative: [/\bwill\b/i, /\b(?:am|is|are)\b/i, /\b(?:have|has)\b/i],
+                keywords: ['when', 'while', 'at that time', 'at that moment', 'as'],
+            },
+            'past-perfect': {
+                positive: [/\bhad\s+\w+(?:ed|en|t|ne|wn|ught|ade|oke|one|aken|ung)\b/i, /\bhad\s+been\b(?!\s+\w+ing)/i],
+                negative: [/\bwill\b/i, /\b(?:have|has)\b/i, /\b(?:am|is|are)\b/i],
+                keywords: ['before', 'after', 'by the time', 'until', 'when', 'already', 'just'],
+            },
+            'past-perfect-continuous': {
+                positive: [/\bhad\s+been\s+\w+ing\b/i],
+                negative: [/\bwill\b/i, /\b(?:have|has)\b/i, /\b(?:am|is|are)\b/i],
+                keywords: ['for', 'since', 'before', 'until', 'when', 'by the time'],
+            },
+            'simple-future': {
+                positive: [/\bwill\s+\w+/i, /\b(?:shall)\s+\w+/i],
+                negative: [/\b(?:am|is|are)\s+\w+ing\b/i, /\bhad\b/i],
+                keywords: ['tomorrow', 'next', 'soon', 'in the future', 'later', 'will'],
+            },
+            'future-continuous': {
+                positive: [/\bwill\s+be\s+\w+ing\b/i],
+                negative: [/\b(?:was|were)\b/i, /\bhad\b/i],
+                keywords: ['at', 'this time', 'tomorrow', 'next', 'at ... PM', 'at ... AM'],
+            },
+            'future-perfect': {
+                positive: [/\bwill\s+have\s+\w+(?:ed|en|t|ne|wn|ught|ade|oke|one|aken|ung)\b/i, /\bwill\s+have\s+been\b(?!\s+\w+ing)/i],
+                negative: [/\b(?:was|were)\b/i, /\bhad\b/i, /\b(?:have|has)\b/i],
+                keywords: ['by', 'by the time', 'before', 'by the end of', 'by next'],
+            },
+            'future-perfect-continuous': {
+                positive: [/\bwill\s+have\s+been\s+\w+ing\b/i],
+                negative: [/\b(?:was|were)\b/i, /\bhad\b/i, /\b(?:have|has)\b/i],
+                keywords: ['by', 'for', 'since', 'by the time', 'by next'],
+            },
+        };
+        return patterns[id] || null;
+    }
+
+    function offlineEvaluate(tense, prompt, sentence) {
+        const s = sentence.trim();
+        if (!s) return null;
+
+        const p = getTensePatterns(tense.id);
+        if (!p) return { score: 50, explanation: 'Tense pattern not yet supported in offline mode. Connect an AI provider for full evaluation.', corrected: s, original: s, tenseMatch: false, contextMatch: false, highlight: '' };
+
+        let score = 30; // base score for writing something
+        let tenseMatch = false;
+        let contextMatch = false;
+        let issues = [];
+
+        // Check positive patterns
+        for (const pat of p.positive) {
+            if (pat.test(s)) {
+                score += 35;
+                tenseMatch = true;
+                break;
+            }
+        }
+
+        // Check negative patterns (should NOT match)
+        let hasNegative = false;
+        for (const pat of p.negative) {
+            if (pat.test(s)) {
+                score -= 20;
+                hasNegative = true;
+                issues.push('Uses a verb form from a different tense.');
+            }
+        }
+
+        // Check keywords
+        const sLower = s.toLowerCase();
+        let keywordFound = false;
+        for (const kw of p.keywords) {
+            if (sLower.includes(kw.toLowerCase())) {
+                keywordFound = true;
+                score += 10;
+                break;
+            }
+        }
+
+        // Context check (simple heuristic — does the sentence relate to the prompt context?)
+        const contextWords = prompt.context.toLowerCase().split(/\s+/).filter(w => w.length > 4);
+        let contextOverlap = 0;
+        for (const w of contextWords) {
+            if (sLower.includes(w)) contextOverlap++;
+        }
+        if (contextOverlap >= 1) {
+            contextMatch = true;
+            score += 15;
+        }
+
+        // Sentence quality bonuses
+        if (s.length > 30) score += 5;
+        if (s.length > 50) score += 5;
+        if (/^[A-Z]/.test(s)) score += 5;
+        if (/[.!?]$/.test(s)) score += 5;
+
+        // Clamp
+        score = Math.max(0, Math.min(100, score));
+
+        // Generate explanation
+        let explanation = '';
+        if (score >= 80) {
+            explanation = `Excellent sentence! Your use of ${tense.name} is correct${keywordFound ? ' and the time expression reinforces the tense.' : '.'} ${contextMatch ? 'The sentence also responds well to the given context.' : 'Consider making the sentence more relevant to the given context.'}`;
+        } else if (score >= 55) {
+            explanation = `Your sentence shows some understanding of ${tense.name}, but there may be issues with the verb form or structure. ${tenseMatch ? 'The tense pattern is partially correct.' : 'The verb form does not clearly match ' + tense.name + ' (' + tense.formula + ').'}`;
+        } else {
+            explanation = `This sentence does not appear to use ${tense.name} correctly. The expected structure is: ${tense.formula}. Review the auxiliary verbs and main verb form needed for this tense.`;
+        }
+
+        if (issues.length > 0) {
+            explanation += ' Issue detected: ' + issues.join(' ');
+        }
+
+        // Simple correction suggestion for low scores
+        let corrected = s;
+        let highlight = '';
+        if (!tenseMatch && score < 50) {
+            highlight = `Expected structure: ${tense.formula}`;
+        }
+
+        return { score: Math.round(score), explanation, corrected, original: s, tenseMatch, contextMatch, highlight };
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       Evaluation — Online AI
+       ═══════════════════════════════════════════════════════ */
+    async function onlineEvaluate(tense, prompt, sentence) {
+        const sysPrompt = `You are an expert English grammar evaluator. The user is practicing the "${tense.name}" tense (formula: ${tense.formula}).
+
+Given context: "${prompt.context}"
+Hint: "${prompt.hint}"
+
+The user wrote: "${sentence}"
+
+Respond ONLY with valid JSON in this exact format, no other text:
+{
+  "score": 0-100,
+  "explanation": "Detailed analysis of why the sentence is correct or incorrect...",
+  "corrected": "The corrected version of the sentence if needed, or the original if correct",
+  "original": "The user's original sentence",
+  "tenseMatch": true/false,
+  "contextMatch": true/false,
+  "highlight": "Key grammar point or error explanation"
+}`;
+
+        const url = state.provider === 'groq'
+            ? 'https://api.groq.com/openai/v1/chat/completions'
+            : 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent';
+
+        let result;
+        if (state.provider === 'groq') {
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${state.apiKey}`,
+                },
+                body: JSON.stringify({
+                    model: 'llama-3.3-70b-versatile',
+                    messages: [{ role: 'system', content: sysPrompt }],
+                    temperature: 0.3,
+                    max_tokens: 500,
+                }),
+            });
+            if (!res.ok) throw new Error(`API error: ${res.status}`);
+            const data = await res.json();
+            const text = data.choices[0].message.content.trim();
+            result = JSON.parse(text.replace(/```json?\n?/g, '').trim());
+        } else {
+            const res = await fetch(`${url}?key=${state.apiKey}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: sysPrompt }] }],
+                    generationConfig: { temperature: 0.3, maxOutputTokens: 500 },
+                }),
+            });
+            if (!res.ok) throw new Error(`API error: ${res.status}`);
+            const data = await res.json();
+            const text = data.candidates[0].content.parts[0].text.trim();
+            result = JSON.parse(text.replace(/```json?\n?/g, '').trim());
+        }
+        return result;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       Evaluate Handler
+       ═══════════════════════════════════════════════════════ */
+    async function handleEvaluate() {
+        const sentence = $('#user-input').value.trim();
+        if (!sentence) {
+            showToast('Please write a sentence first.', 'error');
+            $('#user-input').focus();
+            return;
+        }
+        if (!state.tense) return;
+
+        // Show skeleton
+        $('#eval-empty').style.display = 'none';
+        $('#eval-skeleton').classList.add('active');
+        $('#eval-result').classList.remove('active');
+
+        try {
+            let result;
+            if (state.isOnline && state.apiKey) {
+                result = await onlineEvaluate(state.tense, state.prompt, sentence);
+            } else {
+                // Simulate brief delay for UX
+                await new Promise(r => setTimeout(r, 600));
+                result = offlineEvaluate(state.tense, state.prompt, sentence);
+            }
+            state.lastResult = result;
+            showResult(result);
+        } catch (err) {
+            console.error(err);
+            showToast('Evaluation failed: ' + err.message, 'error');
+            // Fallback to offline
+            const result = offlineEvaluate(state.tense, state.prompt, sentence);
+            state.lastResult = result;
+            showResult(result);
+        }
+    }
+
+    function showResult(r) {
+        $('#eval-skeleton').classList.remove('active');
+        $('#eval-result').classList.add('active');
+        $('#eval-result').classList.add('fade-in');
+
+        // Score ring
+        const circumference = 2 * Math.PI * 34; // ~213.6
+        const offset = circumference - (circumference * r.score / 100);
+        const fill = $('#score-fill');
+        fill.classList.remove('green', 'amber', 'red');
+        if (r.score >= 75) fill.classList.add('green');
+        else if (r.score >= 45) fill.classList.add('amber');
+        else fill.classList.add('red');
+
+        // Animate
+        requestAnimationFrame(() => {
+            fill.style.strokeDashoffset = offset;
+        });
+
+        // Score number counter
+        animateCounter($('#score-val'), r.score);
+
+        // Title
+        if (r.score >= 85) $('#score-title').textContent = 'Excellent Work!';
+        else if (r.score >= 70) $('#score-title').textContent = 'Great Job!';
+        else if (r.score >= 50) $('#score-title').textContent = 'Getting There';
+        else if (r.score >= 30) $('#score-title').textContent = 'Needs Improvement';
+        else $('#score-title').textContent = 'Try Again';
+
+        // Badges
+        const tb = $('#badge-tense');
+        tb.className = 'badge ' + (r.tenseMatch ? 'success' : 'danger');
+        tb.textContent = r.tenseMatch ? 'Tense Match' : 'Tense Mismatch';
+
+        const cb = $('#badge-context');
+        cb.className = 'badge ' + (r.contextMatch ? 'success' : 'warning');
+        cb.textContent = r.contextMatch ? 'Context Match' : 'Context Off';
+
+        // Explanation
+        $('#eval-explanation').textContent = r.explanation;
+
+        // Correction box
+        if (r.corrected && r.corrected !== r.original) {
+            $('#correction-box').style.display = '';
+            $('#eval-original').textContent = r.original;
+            $('#eval-corrected').textContent = r.corrected;
+            $('#eval-highlight').textContent = r.highlight || 'See the correction above.';
+        } else {
+            $('#correction-box').style.display = 'none';
+        }
+    }
+
+    function animateCounter(el, target) {
+        let current = 0;
+        const step = Math.max(1, Math.floor(target / 30));
+        const interval = setInterval(() => {
+            current += step;
+            if (current >= target) {
+                current = target;
+                clearInterval(interval);
+            }
+            el.textContent = current;
+        }, 25);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       API Badge
+       ═══════════════════════════════════════════════════════ */
+    function updateApiBadge() {
+        const badge = $('#api-badge');
+        if (state.isOnline && state.apiKey) {
+            badge.className = 'badge success';
+            badge.innerHTML = `<i class="fa-solid fa-wifi" style="font-size:.6rem"></i> ${state.provider === 'groq' ? 'Groq' : 'Gemini'}`;
+        } else {
+            badge.className = 'badge neutral';
+            badge.innerHTML = `<i class="fa-solid fa-wifi" style="font-size:.6rem;opacity:.4"></i> Offline`;
+        }
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       Settings
+       ═══════════════════════════════════════════════════════ */
+    function loadSettingsUI() {
+        $('#provider-select').value = state.provider;
+        $('#api-key-input').value = state.apiKey;
+    }
+
+    function openSettings() {
+        loadSettingsUI();
+        $('#modal-settings').classList.add('open');
+        $('#conn-status').classList.remove('active', 'ok', 'err', 'loading');
+    }
+
+    function closeSettings() {
+        $('#modal-settings').classList.remove('open');
+    }
+
+    function saveSettings() {
+        state.provider = $('#provider-select').value;
+        state.apiKey = $('#api-key-input').value.trim();
+        localStorage.setItem('ts-provider', state.provider);
+        localStorage.setItem('ts-apikey', state.apiKey);
+        state.isOnline = !!state.apiKey;
+        updateApiBadge();
+        closeSettings();
+        showToast('Settings saved.', 'success');
+    }
+
+    async function testConnection() {
+        const key = $('#api-key-input').value.trim();
+        if (!key) {
+            showToast('Enter an API key first.', 'error');
+            return;
+        }
+        const cs = $('#conn-status');
+        const ct = $('#conn-text');
+        cs.classList.remove('ok', 'err');
+        cs.classList.add('active', 'loading');
+        ct.textContent = 'Testing connection...';
+
+        const provider = $('#provider-select').value;
+        try {
+            if (provider === 'groq') {
+                const res = await fetch('https://api.groq.com/openai/v1/models', {
+                    headers: { 'Authorization': `Bearer ${key}` },
+                });
+                if (!res.ok) throw new Error(res.status);
+            } else {
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${key}`);
+                if (!res.ok) throw new Error(res.status);
+            }
+            cs.classList.remove('loading');
+            cs.classList.add('ok');
+            ct.textContent = 'Connection successful!';
+        } catch (e) {
+            cs.classList.remove('loading');
+            cs.classList.add('err');
+            ct.textContent = `Connection failed (${e.message}). Check your key.`;
+        }
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       Toast
+       ═══════════════════════════════════════════════════════ */
+    function showToast(msg, type = 'info') {
+        const container = $('#toast-container');
+        const icons = { success: 'fa-circle-check', error: 'fa-circle-xmark', info: 'fa-circle-info' };
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.innerHTML = `
+            <i class="fa-solid ${icons[type] || icons.info} toast-icon"></i>
+            <span>${msg}</span>
+            <div class="toast-bar"></div>
+        `;
+        container.appendChild(toast);
+        setTimeout(() => {
+            toast.classList.add('removing');
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       Copy & Download
+       ═══════════════════════════════════════════════════════ */
+    function copyResult() {
+        if (!state.lastResult) return;
+        const r = state.lastResult;
+        const text = `TenseSense Evaluation Report\n${'─'.repeat(35)}\nTense: ${state.tense.name}\nScore: ${r.score}/100\n\nOriginal: ${r.original}\nCorrected: ${r.corrected}\nTense Match: ${r.tenseMatch ? 'Yes' : 'No'}\nContext Match: ${r.contextMatch ? 'Yes' : 'No'}\n\nAnalysis:\n${r.explanation}`;
+        navigator.clipboard.writeText(text).then(() => {
+            showToast('Report copied to clipboard.', 'success');
+        });
+    }
+
+    function downloadResult() {
+        if (!state.lastResult) return;
+        const r = state.lastResult;
+        const text = `TenseSense Evaluation Report\n${'─'.repeat(35)}\nTense: ${state.tense.name}\nFormula: ${state.tense.formula}\nScore: ${r.score}/100\n\nPrompt: ${state.prompt.context}\n\nOriginal: ${r.original}\nCorrected: ${r.corrected}\nTense Match: ${r.tenseMatch ? 'Yes' : 'No'}\nContext Match: ${r.contextMatch ? 'Yes' : 'No'}\n\nAnalysis:\n${r.explanation}\n\n${r.highlight ? 'Key Point: ' + r.highlight : ''}`;
+        const blob = new Blob([text], { type: 'text/plain' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `tensesense-${state.tense.id}-${Date.now()}.txt`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('Report downloaded.', 'success');
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       Event Bindings
+       ═══════════════════════════════════════════════════════ */
+    function bindEvents() {
+        $('#logo-btn').addEventListener('click', () => { showView('select'); renderTenseGrid(); });
+        $('#theme-toggle').addEventListener('click', toggleTheme);
+        $('#settings-toggle').addEventListener('click', openSettings);
+        $('#btn-close-settings').addEventListener('click', closeSettings);
+        $('#btn-save-settings').addEventListener('click', saveSettings);
+        $('#btn-test-conn').addEventListener('click', testConnection);
+        $('#btn-back').addEventListener('click', () => { showView('select'); renderTenseGrid(); });
+        $('#btn-refresh-prompt').addEventListener('click', () => {
+            state.prompt = randomPrompt(state.tense);
+            renderWorkspace();
+        });
+        $('#btn-clear').addEventListener('click', () => {
+            $('#user-input').value = '';
+            updateCharCount();
+            if (state.tense) localStorage.removeItem(`ts-draft-${state.tense.id}`);
+            resetEval();
+            $('#user-input').focus();
+        });
+        $('#btn-submit').addEventListener('click', handleEvaluate);
+        $('#btn-copy-result').addEventListener('click', copyResult);
+        $('#btn-download-result').addEventListener('click', downloadResult);
+
+        // Textarea events
+        $('#user-input').addEventListener('input', () => {
+            updateCharCount();
+            if (state.tense) {
+                localStorage.setItem(`ts-draft-${state.tense.id}`, $('#user-input').value);
+            }
+        });
+        $('#user-input').addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.preventDefault();
+                handleEvaluate();
+            }
+        });
+
+        // API key actions
+        $('#btn-toggle-key').addEventListener('click', () => {
+            const inp = $('#api-key-input');
+            inp.type = inp.type === 'password' ? 'text' : 'password';
+        });
+        $('#btn-paste-key').addEventListener('click', async () => {
+            try {
+                const text = await navigator.clipboard.readText();
+                $('#api-key-input').value = text;
+            } catch { showToast('Clipboard access denied.', 'error'); }
+        });
+        $('#btn-clear-key').addEventListener('click', () => {
+            $('#api-key-input').value = '';
+        });
+
+        // Close modal on backdrop click
+        $('#modal-settings').addEventListener('click', (e) => {
+            if (e.target === $('#modal-settings')) closeSettings();
+        });
+
+        // Close modal on Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeSettings();
+        });
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       Boot
+       ═══════════════════════════════════════════════════════ */
+    document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
