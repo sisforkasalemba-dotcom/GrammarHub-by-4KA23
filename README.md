@@ -1,4 +1,4 @@
-# 📚 GrammarHub-by-4KA23
+# 📚 EnglishLab-by-4KA23
 
 > **EnglishLab** is an AI-powered English learning platform designed to help learners master **English Grammar** and **Tenses** through interactive quizzes, adaptive learning, and instant feedback.  
 > Developed with ❤️ by **4KA23**.
